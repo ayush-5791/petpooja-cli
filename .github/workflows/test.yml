@@ -1,0 +1,37 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the way a user does
+        run: pip install . pytest
+      - name: Tests
+        run: pytest -q tests
+      - name: The petpooja command itself
+        run: |
+          petpooja --version
+          petpooja --demo insights --top 3
+          petpooja --demo variance
+      - name: The sign-in browser really opens
+        if: runner.os != 'Linux'
+        run: pytest -q tests/test_demo.py -k real_browser
+        env:
+          PETPOOJA_BROWSER_TEST: "1"

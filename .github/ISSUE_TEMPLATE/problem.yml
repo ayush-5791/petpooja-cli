@@ -1,0 +1,21 @@
+name: Something did not work
+description: A command failed or gave a wrong result
+body:
+  - type: checkboxes
+    attributes:
+      label: Before you post
+      options:
+        - label: I removed real sales, menus, customer details and anything from my .petpooja folder
+          required: true
+  - type: dropdown
+    attributes:
+      label: System
+      options: [Windows, Mac, Linux]
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Command, what you expected, and what happened
+    validations: {required: true}
+  - type: input
+    attributes:
+      label: Version (petpooja --version)

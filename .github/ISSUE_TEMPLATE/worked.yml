@@ -1,0 +1,16 @@
+name: It worked for me
+description: Tell others which commands you have used on a real account
+body:
+  - type: input
+    attributes:
+      label: Commands you used
+    validations: {required: true}
+  - type: dropdown
+    attributes:
+      label: System
+      options: [Windows, Mac, Linux]
+    validations: {required: true}
+  - type: dropdown
+    attributes:
+      label: Outlets on the account
+      options: [One, Several]

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "petpooja-cli"
+version = "0.3.0"
+description = "Unofficial command line for your own Petpooja account: reports, menu and stock"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["click>=8", "requests>=2.31", "playwright>=1.45", "lxml>=5", "openpyxl>=3.1"]
+keywords = ["petpooja", "restaurant", "pos", "india", "zomato", "swiggy", "cli", "claude", "ai-agents", "inventory"]
+[project.urls]
+Homepage = "https://github.com/ayush-5791/petpooja-cli"
+Issues = "https://github.com/ayush-5791/petpooja-cli/issues"
+[project.scripts]
+petpooja = "petpooja:cli"
+[tool.setuptools]
+py-modules = ["petpooja", "pp_itemform", "pp_menu", "pp_reports", "pp_inventory", "pp_demo"]
