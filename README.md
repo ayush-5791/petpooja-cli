@@ -88,6 +88,17 @@ petpooja food-cost --from 2026-12-01 --to 2026-12-21
 petpooja recipes --missing           # best sellers that use no stock because they have no recipe
 ```
 
+### A management workbook that fills itself
+
+```bash
+petpooja sheet kitchen.xlsx --name "My Kitchen"     # add --cloud-kitchen if you have no tables
+```
+
+Makes an Excel workbook with a dashboard, daily and weekly sales, monthly profit, expenses, menu ranking, store room gap and
+payout check. Run it again and it reads only the new days; what you typed in the yellow cells is kept. It never changes
+anything in Petpooja. App charges are estimated until you type them, and the workbook says so.
+`--swiggy annexure.csv` fills Swiggy's charges from its order annexure. `petpooja days` prints sales by day and channel.
+
 Customer names, phones and addresses are hidden in reports unless you add `--show-customers`.
 
 ![Stock variance: counted against book](docs/images/variance.png)

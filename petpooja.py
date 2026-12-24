@@ -15,7 +15,7 @@ except ImportError:     # Windows
     fcntl = None
     import msvcrt
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 HOME = Path(os.environ.get("PETPOOJA_HOME", Path.home() / ".petpooja"))
 STATE, PLANS, BACKUPS = HOME / "session.json", HOME / "plans", HOME / "backups"
 BILLING = "https://billing.petpooja.com"
@@ -606,4 +606,4 @@ if __name__ == "__main__":      # python -m petpooja, for when the command is no
     from petpooja import cli
     cli(prog_name="petpooja")
 else:
-    import pp_menu, pp_reports, pp_inventory  # noqa: E402,F401  (they add their commands to cli)
+    import pp_menu, pp_reports, pp_inventory, pp_sheet  # noqa: E402,F401  (they add their commands to cli)

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "petpooja-cli"
-version = "0.3.0"
+version = "0.4.0"
 description = "Unofficial command line for your own Petpooja account: reports, menu and stock"
 readme = "README.md"
 license = {text = "MIT"}
@@ -16,4 +16,4 @@ Issues = "https://github.com/ayush-5791/petpooja-cli/issues"
 [project.scripts]
 petpooja = "petpooja:cli"
 [tool.setuptools]
-py-modules = ["petpooja", "pp_itemform", "pp_menu", "pp_reports", "pp_inventory", "pp_demo"]
+py-modules = ["petpooja", "pp_itemform", "pp_menu", "pp_reports", "pp_inventory", "pp_sheet", "pp_demo"]
